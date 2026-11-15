@@ -60,7 +60,7 @@ The plugin also ships one skill, `spanharness:new-project`, which settles requir
 
 Both are used only if you already have them. Nothing breaks without them.
 
-- `ponytail`: `coder` lists it as a preloaded skill. Preloading works when `ponytail` is installed as a user skill, in `~/.claude/skills/ponytail/`. If it is missing, `coder` starts normally without it. This README does not say where to get `ponytail`; use it if you have it.
+- `ponytail`: `coder` lists it as a preloaded skill. Preloading works when `ponytail` is installed as a user skill, in `~/.claude/skills/ponytail/`, or as the `ponytail` plugin, whose skill `ponytail:ponytail` the bare name also matches. If it is missing, `coder` starts normally without it. This README does not say where to get `ponytail`; use it if you have it.
 - `frontend-design`: `designer` reads its `SKILL.md` for screen and visual UI work, if it finds one at `~/.claude/skills/frontend-design/SKILL.md` or under `~/.claude/plugins/`. Without it, `designer` goes on without it. Use it if you have it.
 
 ## Context windows

@@ -20,7 +20,7 @@ Observed on Linux with Claude Code 2.1.308.
 3. SubagentStop `agent_type` is `spanharness:<name>` (namespaced). SubagentStop keys: `session_id`, `transcript_path` (the parent's), `cwd`, `scratchpad_dir`, `prompt_id`, `permission_mode`, `agent_id`, `agent_type`, `effort` (object, e.g. `{"level":"low"}`), `hook_event_name`, `stop_hook_active`, `agent_transcript_path` (the subagent's own, `.../<session>/subagents/agent-<id>.jsonl`), `last_assistant_message`, `background_tasks`, `session_crons`. Stop has the same keys minus `agent_id`, `agent_type` and `agent_transcript_path`.
 4. The style value is `spanharness:orchestrator`. The bare name `orchestrator` does not select it.
 5. Marketplace `source: "./"` works (`validate --strict`, add, install, runtime).
-6. A missing preloaded skill (for example `ponytail`): the agent starts and only a WARN appears in the debug log. A user skill at `~/.claude/skills/ponytail` is preloaded.
+6. A missing preloaded skill (for example `ponytail`): the agent starts and only a WARN appears in the debug log. A user skill at `~/.claude/skills/ponytail` is preloaded. With only the `ponytail` plugin installed (2.1.310), both `skills: [ponytail]` and `skills: [ponytail:ponytail]` preload it: debug log `Preloaded skill 'ponytail'`, and a probe agent without `skills` saw none.
 7. `PowerShell` in `tools:` on Linux: no warning, the agent loads.
 8. `${CLAUDE_PLUGIN_ROOT}` is substituted in agent bodies and `SKILL.md`, but not in output-style text. The orchestrator style must not rely on `${CLAUDE_PLUGIN_ROOT}`.
 9. `validate --strict` does not check agent frontmatter values (only a missing description) and does not inspect agents or skills unless pointed at `<dir>/agents`. The plugin's own `lint` is the real check.
@@ -120,7 +120,7 @@ Question: should these install with spanharness? Qualitative read of each agains
   - Hooks inject its ruleset at SessionStart and, by default, into every subagent at SubagentStart (`hooks/ponytail-subagent.js:4-11`); `PONYTAIL_SUBAGENT_MATCHER` scopes it by agent type. A `ledger` option, default on, writes a cost/token CSV row per turn to `~/.config/ponytail/band/`.
   - Most of its rules already sit in `coder.md`, `reviewer.md` and `orchestrator.md`. Its "end with what you skipped" rule and its review output shape conflict with the Return formats of the roles other than coder (only `coder.md:24` carves it out).
   - Benchmark: 39 tasks × 5 runs vs no skill, author-run, Bash off, no CLAUDE.md: -53% lines, -26% cost, same pass rate. Not measured with subagents.
-  - `coder.md` preloads `ponytail` as a bare name, but there is no user skill at `~/.claude/skills/ponytail`; only the plugin skill `ponytail:ponytail` exists. Whether the bare name resolves to it is not documented; a miss is silent.
+  - `coder.md` preloads `ponytail` as a bare name; with only the plugin installed, the bare name resolves to `ponytail:ponytail` (Platform facts item 6).
   - Decision: recommend optionally, scoped to coder; don't make it a dependency.
 - unslop (user skill, CC-BY-4.0, upstream plugin `heydamir/unslop`):
   - Markdown procedure; image tool optional. Step 4 stops to ask the user (`SKILL.md:44`), which a subagent cannot do. It sets one direction, against designer's three-direction options.
