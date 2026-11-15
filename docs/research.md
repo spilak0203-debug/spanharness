@@ -110,3 +110,24 @@ What an agent can and cannot do (opinion-level, from practitioners)
   - `sch export bom --fields` with a field name that does not exist gives an empty column and exit 0.
   - Freerouting 2.5.0: the jar needs Java 25 (class file 69; Java 21 fails). The native `freerouting-cli-2.5.0-windows-x64` hung with a GraalVM `UnsupportedFeatureError` in the routing thread and never exited. A user config at `%APPDATA%\freerouting\freerouting.json` with `gui.enabled: true` made the CLI sit idle; `--gui.enabled=false`, `--usage_and_diagnostic_data.disable_analytics=true` and `--profile.allow_telemetry=false` on the command line apply to that run only. `-mp` is deprecated for `--router.autorouter.max_passes`.
   - Remaining ERC warnings on a SKiDL schematic: `lib_symbol_mismatch` for every symbol (SKiDL embeds its own copy); `kicad-cli` cannot update symbols from the library.
+
+## Bundling ponytail, unslop, modern-web-guidance (checked 2026-11-15)
+
+Question: should these install with spanharness? Qualitative read of each against the roles and against Anthropic's skill-authoring and prompting guides (platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices, platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). No runs.
+
+- Mechanism: `plugin.json` `dependencies` installs other plugins; one from another marketplace also needs `allowCrossMarketplaceDependenciesOn` in our `marketplace.json`, else spanharness installs and then fails to load (code.claude.com/docs/en/plugins/dependencies.md). Not confirmed: whether a marketplace the user has not added is added automatically.
+- ponytail (plugin, marketplace `DietrichGebert/ponytail`, v5.3.2):
+  - Hooks inject its ruleset at SessionStart and, by default, into every subagent at SubagentStart (`hooks/ponytail-subagent.js:4-11`); `PONYTAIL_SUBAGENT_MATCHER` scopes it by agent type. A `ledger` option, default on, writes a cost/token CSV row per turn to `~/.config/ponytail/band/`.
+  - Most of its rules already sit in `coder.md`, `reviewer.md` and `orchestrator.md`. Its "end with what you skipped" rule and its review output shape conflict with the Return formats of the roles other than coder (only `coder.md:24` carves it out).
+  - Benchmark: 39 tasks × 5 runs vs no skill, author-run, Bash off, no CLAUDE.md: -53% lines, -26% cost, same pass rate. Not measured with subagents.
+  - `coder.md` preloads `ponytail` as a bare name, but there is no user skill at `~/.claude/skills/ponytail`; only the plugin skill `ponytail:ponytail` exists. Whether the bare name resolves to it is not documented; a miss is silent.
+  - Decision: recommend optionally, scoped to coder; don't make it a dependency.
+- unslop (user skill, CC-BY-4.0, upstream plugin `heydamir/unslop`):
+  - Markdown procedure; image tool optional. Step 4 stops to ask the user (`SKILL.md:44`), which a subagent cannot do. It sets one direction, against designer's three-direction options.
+  - Fits the authoring guide: 235-line body, references one level deep, few emphatic words.
+  - Decision: recommend optionally as a user-invoked skill; don't bundle a copy.
+- modern-web-guidance (user skill, Apache-2.0, upstream plugin `GoogleChrome/modern-web-guidance`):
+  - SKILL.md runs `npx -y modern-web-guidance@latest search/retrieve` on each use (needs Node and network).
+  - Six Baseline claims spot-checked against MDN all held. Guides carry no license or date.
+  - Its description is "MANDATORY ... Do NOT skip", which the prompting guide says to soften because newer models overtrigger. coder and designer have no Skill tool.
+  - Decision: recommend optionally for coder-side web work via upstream; don't bundle a copy (local copy lacks LICENSE/NOTICE and would go stale).
