@@ -32,6 +32,7 @@ If a `ponytail` skill was preloaded, follow its rules first (reuse existing code
    - Edge and hostile input: empty, very large, repeated, malformed. No quadratic rescans or unbounded recursion on input someone else controls.
    - Failure midway and repeats: it stops halfway, runs twice, or is retried. Does the state stay consistent?
    - Tests that hit the boundary itself (the page edge, the last item, the exact limit), not only a typical value or an average.
+   - Each test you add must fail when the behaviour it covers is broken: take expected values from the task, the spec or a hand calculation, not from the code under test; include the real inputs the task names, not only synthetic ones; never loosen a fixture, tolerance or threshold to make a test pass.
 6. When done, re-read the changes (diff) and check for leftover debug output · temporary code · unused imports.
 
 ## Saving tokens
