@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2026-11-28
 
+- The orchestrator answers in the language the user's instructions name (else the one they write in): replies, progress notes, final reports and text inside visuals. Files and commits follow the project's convention.
+- `coder` writes tests that fail when the behaviour they cover breaks: expected values come from the task, the spec or a hand calculation (not from the code under test), the task's real inputs are included, and fixtures, tolerances and thresholds are never loosened to make a test pass.
 - `coder` comments only the why the code cannot show, in one line, and writes no comments that restate what the code does (was: follow the file's comment density).
 - The Python implementation writes stdout and stderr as UTF-8 instead of the console's default encoding, as the PowerShell one does; on a Korean Windows a `report` error line came out in cp949.
 
