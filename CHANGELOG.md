@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 - 2026-12-04
+
+- Project documents hold the current state: roles update a topic's section in place and replace or delete what a new decision supersedes, instead of appending dated entries; the history stays in git. `research.md` keeps one checked date per topic. Changelogs and `docs/experiments.md` stay append-only logs.
+- Working files made for one decision (per-direction designer drafts, long architect plans, split-work pieces) are deleted once the decision is recorded.
+- A project's folder layout is decided at the start (`new-project`), following the stack's convention, and written in `README.md`, with separate folders for source data, generated results and logs. `coder` puts new files where it says and proposes a new top-level folder instead of making it.
+- Generated results and logs stay out of git, and only the latest and the baseline are kept. `experimenter` lists superseded ones as deletion candidates; the orchestrator deletes them only after the user's OK.
+- Test fix: the `now-offsets` case expects the read positions it writes to be kept; it had relied on the real clock being before 2026-12-01.
+
 ## 0.1.2 - 2026-11-28
 
 - The orchestrator answers in the language the user's instructions name (else the one they write in): replies, progress notes, final reports and text inside visuals. Files and commits follow the project's convention.
