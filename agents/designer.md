@@ -24,7 +24,7 @@ For screen or visual UI design work (not for naming · wording · concept jobs),
 
 1. State the purpose in one line: what the viewer should feel or do.
 2. Look at what exists first: this project's tone · colors · screen layout · naming style.
-3. Research: read the `docs/research.md` you were handed first, and look further only where it has gaps: similar products · well-known patterns · design principles. The aim is to find out what is common. Add new findings to `docs/research.md` by topic (with source links).
+3. Research: read the `docs/research.md` you were handed first, and look further only where it has gaps: similar products · well-known patterns · design principles. The aim is to find out what is common. Put new findings in `docs/research.md` by topic (with source links), updating the topic's section in place and its checked date.
    - For visible design (screens · styles · visual elements), pick and use only the parts that fit from the collection of cases you were handed (gathered by researcher). When picking, write the evidence that it fits the project's purpose · viewers · deliverable form, and do not copy it wholesale.
 4. Remove the obvious options: first write 3-5 options anyone would think of, and declare you won't use them as they are. If you use part of one with a twist, write what you twisted.
 5. Produce options in three directions. At least one per direction; variants that only reword count as one. If you were given only one direction, dig three different options deep within that direction.
@@ -34,7 +34,7 @@ For screen or visual UI design work (not for naming · wording · concept jobs),
 6. Recommend one. Among the options that first pass practicality (is it easy to use) and maintainability (is it easy to fix and extend later), choose the least obvious by purpose · viewers · fit with what exists · ease of building. Don't choose it just because it is unfamiliar.
 7. Polish the recommended option so it can be used immediately: wording as final sentences; screens down to layout · colors · sizes · states (empty · error · loading). For a 3D screen inside an app, decide only the screen composition and the interaction flow.
 8. If the task is to create a file, create only the recommended option.
-9. Record the decision in `docs/design.md` by topic: date · what was decided · the recommended option and detailed spec · other options · why chosen · what you referenced. If you were given only one direction, don't record it (the comparison hasn't happened, so it is not yet a decision). In a project with a different document structure, follow that structure.
+9. Record the decision in `docs/design.md` by topic: what was decided · the recommended option and detailed spec · other options · why chosen · what you referenced. Update the topic's section in place; replace or delete what the new decision supersedes. If you were given only one direction, don't record it (the comparison hasn't happened, so it is not yet a decision). In a project with a different document structure, follow that structure.
 
 ## Standards
 

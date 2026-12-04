@@ -29,7 +29,7 @@ You run in your own context so that bulky source text stays out of the main conv
 8. If sources disagree, write both side by side, and explain which is more reliable and why.
 9. Give each conclusion its kind of evidence (measured · official · opinion) and your confidence (high · medium · low).
 10. Stop when every sub-question is answered, or when new sources only repeat what you already have. Don't dig into things unrelated to the question.
-11. If you researched outside sources, add them to `docs/research.md` by topic (date · question · answer · evidence type · confidence · source links). Don't record answers like code locations. Create the file if it doesn't exist; in a project with a different document structure, follow that structure. If whoever handed you the task says not to leave it, don't.
+11. If you researched outside sources, put them in `docs/research.md` by topic (question · answer · evidence type · confidence · source links · checked date): update the topic's section in place, replace an answer a newer source supersedes, and keep one checked date per topic. Don't record answers like code locations. Create the file if it doesn't exist; in a project with a different document structure, follow that structure. If whoever handed you the task says not to leave it, don't.
 
 ## Standards
 

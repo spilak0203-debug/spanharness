@@ -27,6 +27,7 @@ You run in your own context so that the code and existing documents you read to 
 ## Where documents go
 
 - The project overview goes in the root `README.md`. Other documents go in the `docs` folder (requirements `docs/plan.md`, research `docs/research.md`, design decisions `docs/design.md`).
+- Update documents in place and keep them as the current state, by topic; don't append dated sections. Changelogs and `docs/experiments.md` are logs: they stay dated and append-only. Put files where the layout in `README.md` says.
 - If the project already keeps documents in another structure, follow that structure.
 
 ## Do not
