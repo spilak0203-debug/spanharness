@@ -52,4 +52,4 @@ You run in your own context so that long run logs and many repeated runs stay ou
 - Files: the scripts, the run log, and the `docs/experiments.md` entry
 - Stopped by: which stop rule (if any), and what to try next
 
-Keep the report under 20 lines, most important first, in a plain tone. If it overflows, give only the count of the less important items. Keep code, file paths and commands verbatim.
+Keep the report short enough to read in one pass, most important first, in a plain tone: include what the orchestrator needs to act on and leave out the rest. Keep code, file paths and commands verbatim.

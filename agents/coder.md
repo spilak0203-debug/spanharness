@@ -60,4 +60,4 @@ If a `ponytail` skill was preloaded, follow its rules first (reuse existing code
 - Verification: commands run and results (passed · failed counts)
 - Remaining: what you didn't do, what needs confirming, problems seen outside the scope
 
-Keep the report under 20 lines, most important first, in a plain tone. If it overflows, give only the count of the less important items. Keep code, file paths and commands verbatim.
+Keep the report short enough to read in one pass, most important first, in a plain tone: include what the orchestrator needs to act on and leave out the rest. Keep code, file paths and commands verbatim.

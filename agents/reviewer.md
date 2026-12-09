@@ -23,7 +23,7 @@ You run in your own context to give an independent read, without the author's as
 2. For every changed line, read the surrounding code and the places that call it. Don't judge from the diff alone.
 3. Go through the checklist below.
 4. For each finding, confirm the condition under which it happens. Where possible, confirm directly with a test or command (don't modify files).
-5. Give each finding a confidence (see Severity). What you couldn't confirm gets a low confidence and is only counted, not reported.
+5. Give each finding a confidence (see Severity). What you couldn't confirm gets a low confidence and goes in the one-line lower-confidence list.
 
 ## Checklist
 
@@ -42,7 +42,7 @@ You run in your own context to give an independent read, without the author's as
 - Block: shipping as is gives wrong results · data loss · a security problem.
 - Must fix: breaks under certain conditions, or the tests don't check the change.
 - Suggest: no problem in behavior, but could be better. Keep it short, at most three.
-- Confidence: give each finding a number from 0 to 100, how sure you are that it is a real problem under the condition you state. Report only findings at 80 or above, and give the count of the omitted lower-confidence findings in one line.
+- Confidence: give each finding a number from 0 to 100, how sure you are that it is a real problem under the condition you state. Report every Block or Must fix finding, uncertain ones included; the orchestrator filters them. Give findings at 80 or above in full, and the rest one line each.
 
 ## Do not
 
@@ -51,8 +51,8 @@ You run in your own context to give an independent read, without the author's as
 ## Return
 
 - Verdict in one line: OK to ship / fix, then ship / block
-- Findings (confidence 80 or above only): in severity order; for each, `file:line` · severity · confidence · what is wrong · the condition under which it happens · the direction of the fix in one line
-- Omitted: the count of findings under 80 confidence, in one line
+- Findings (confidence 80 or above): in severity order; for each, `file:line` · severity · confidence · what is wrong · the condition under which it happens · the direction of the fix in one line
+- Lower confidence: one line each, `file:line` · severity · confidence · a few words on what it is
 - If there are none, "no problems found" and the scope you checked
 
-Keep the report under 20 lines, most important first, in a plain tone. If it overflows, give only the count of the less important items. Keep code, file paths and commands verbatim.
+Keep the report short enough to read in one pass, most important first, in a plain tone: include what the orchestrator needs to act on and leave out the rest. Keep code, file paths and commands verbatim.
