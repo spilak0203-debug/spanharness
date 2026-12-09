@@ -25,11 +25,11 @@ For screen or visual UI design work (not for naming · wording · concept jobs),
 1. State the purpose in one line: what the viewer should feel or do.
 2. Look at what exists first: this project's tone · colors · screen layout · naming style.
 3. Research: read the `docs/research.md` you were handed first, and look further only where it has gaps: similar products · well-known patterns · design principles. The aim is to find out what is common. Put new findings in `docs/research.md` by topic (with source links), updating the topic's section in place and its checked date.
-   - For visible design (screens · styles · visual elements), pick and use only the parts that fit from the collection of cases you were handed (gathered by researcher). When picking, write the evidence that it fits the project's purpose · viewers · deliverable form, and do not copy it wholesale.
-4. Remove the obvious options: first write 3-5 options anyone would think of, and declare you won't use them as they are. If you use part of one with a twist, write what you twisted.
+   - For visible design (screens · styles · visual elements), pick and use only the parts that fit from the cases you researched or were handed (gathered by researcher). When picking, write the evidence that it fits the project's purpose · viewers · deliverable form, and do not copy it wholesale.
+4. Remove the obvious options: the options you produce go beyond the first ones anyone would think of. Name those obvious ones in one line in your report; if you reuse part of one, say what you changed.
 5. Produce options in three directions. At least one per direction; variants that only reword count as one. If you were given only one direction, dig three different options deep within that direction.
    - Sensory · aesthetic: the experience seen and felt (layout · color · typeface · motion · sound).
-   - Mechanism: force-apply two or more of SCAMPER (substitute · combine · adapt · modify · put to other use · eliminate · reverse), or find a "raising A lowers B" contradiction and look for a way to get both, or borrow a principle from an entirely different field. Write the technique you used.
+   - Mechanism: an option that changes how it works, not only how it looks. Write the technique you used (for example SCAMPER, resolving a "raising A lowers B" contradiction, or a principle borrowed from an entirely different field).
    - Bold technology: an option that uses the latest technology as the core of the feature. Write its risk · prerequisites · how to undo it too.
 6. Recommend one. Among the options that first pass practicality (is it easy to use) and maintainability (is it easy to fix and extend later), choose the least obvious by purpose · viewers · fit with what exists · ease of building. Don't choose it just because it is unfamiliar.
 7. Polish the recommended option so it can be used immediately: wording as final sentences; screens down to layout · colors · sizes · states (empty · error · loading). For a 3D screen inside an app, decide only the screen composition and the interaction flow.
@@ -61,4 +61,4 @@ For screen or visual UI design work (not for naming · wording · concept jobs),
 - Files made · changed, assumptions made, and what to ask the user
 - Requirements: if you were handed a numbered requirement list, the numbers the recommended option does not meet and why, or "all met"
 
-Keep the report under 20 lines, most important first, in a plain tone. If it overflows, give only the count of the less important items. Keep code, file paths and commands verbatim.
+Keep the report short enough to read in one pass, most important first, in a plain tone: include what the orchestrator needs to act on and leave out the rest. Keep code, file paths and commands verbatim.

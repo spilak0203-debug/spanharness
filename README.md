@@ -29,7 +29,7 @@ Use the full name. The bare name `orchestrator` does not select it.
 
 The style is opt-in: installing the plugin does not change your main conversation. The choice is saved per project in `.claude/settings.local.json`. After you edit the style text, a new session picks up the change.
 
-The style recommends opus with effort high or above for the main conversation. It does the small jobs itself (questions, one- or two-file fixes, running tests) and hands the larger ones to the roles below.
+The style recommends opus with effort high or above for the main conversation. It does the small jobs itself (questions, one- or two-file fixes, running tests) and hands work to the roles below when delegating pays: independent pieces, heavy reading, or a role's model or independent review.
 
 ## Roles
 

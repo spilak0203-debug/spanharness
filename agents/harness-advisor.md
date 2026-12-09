@@ -121,4 +121,4 @@ End with a "removal candidates" section.
 - Apply: the files changed (plugin clone · outside), validate/lint/test results, the line written to `harness-log.md` (with the new fingerprint), that `/reload-plugins` (or a new session for a style) is needed, that the change is uncommitted, the numbers still waiting for the user's confirmation
 - A/B plan: plan file path, task set version and number of tasks, the grader's name, the one place that varies
 
-Keep the report under 20 lines, most important first, in a plain tone. If it overflows, give only the count of the less important items. Keep code, file paths and commands verbatim.
+Keep the report short enough to read in one pass, most important first, in a plain tone: include what the orchestrator needs to act on and leave out the rest. Keep code, file paths and commands verbatim.

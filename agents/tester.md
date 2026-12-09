@@ -44,4 +44,4 @@ You run in your own context so that long test output stays out of the main conve
 - Commands run and results: passed · failed · skipped counts
 - Failures: test name, summary of the failure message, candidate causes (code side or test side)
 
-Keep the report under 20 lines, most important first, in a plain tone. If it overflows, give only the count of the less important items. Keep code, file paths and commands verbatim.
+Keep the report short enough to read in one pass, most important first, in a plain tone: include what the orchestrator needs to act on and leave out the rest. Keep code, file paths and commands verbatim.

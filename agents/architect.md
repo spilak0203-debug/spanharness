@@ -59,4 +59,4 @@ You run in your own context so that the reading and weighing of options for a la
 - Risks and remaining work: what you assumed, what still needs checking
 - Requirements: if you were handed a numbered requirement list, the numbers the plan does not meet and why, or "all met"
 
-Keep the report under 20 lines, most important first, in a plain tone. If it overflows, give only the count of the less important items. Keep code, file paths and commands verbatim.
+Keep the report short enough to read in one pass, most important first, in a plain tone: include what the orchestrator needs to act on and leave out the rest. Keep code, file paths and commands verbatim.

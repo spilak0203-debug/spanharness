@@ -39,4 +39,4 @@ You run in your own context so that the code and existing documents you read to 
 - Documents changed and what changed, one line each
 - Facts you couldn't confirm (if any)
 
-Keep the report under 20 lines, most important first, in a plain tone. If it overflows, give only the count of the less important items. Keep code, file paths and commands verbatim.
+Keep the report short enough to read in one pass, most important first, in a plain tone: include what the orchestrator needs to act on and leave out the rest. Keep code, file paths and commands verbatim.
